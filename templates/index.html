@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="home-hero">
+  <h1>{{ config.title }}</h1>
+  <p class="tagline">{{ config.description }}</p>
+</section>
+
+<section class="post-list">
+  {% set posts_section = get_section(path="posts/_index.md") %}
+  {% for post in posts_section.pages %}
+  <article class="post-card">
+    <a href="{{ post.permalink }}">
+      <h2>{{ post.title }}</h2>
+      <div class="post-meta">
+        <time datetime="{{ post.date }}">{{ post.date | date(format="%Y-%m-%d") }}</time>
+        {% if post.taxonomies.category %}
+        <span class="post-tags">
+          {% for cat in post.taxonomies.category %}
+          <span class="tag">{{ cat }}</span>
+          {% endfor %}
+        </span>
+        {% endif %}
+      </div>
+      {% if post.summary %}
+      <p class="post-excerpt">{{ post.summary | safe }}</p>
+      {% endif %}
+    </a>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

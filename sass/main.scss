@@ -1,0 +1,442 @@
+$font-serif: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, Palatino, Georgia, serif;
+$font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$font-mono: "JetBrains Mono", "Fira Code", "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+$breakpoint: 720px;
+
+@mixin dark {
+  --bg: #151617;
+  --bg-soft: #1d1f20;
+  --fg: #d4d4d4;
+  --fg-muted: #999;
+  --accent: #8ab4f8;
+  --accent-hover: #aecbfa;
+  --border: #2d2f31;
+  --code-bg: #1a1c1d;
+  --tag-bg: #26282a;
+  --selection: #3a3d40;
+  color-scheme: dark;
+}
+
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f6f7f8;
+  --fg: #2a2a2a;
+  --fg-muted: #666;
+  --accent: #1a56c4;
+  --accent-hover: #0d47a1;
+  --border: #e0e0e0;
+  --code-bg: #f4f5f6;
+  --tag-bg: #eef0f2;
+  --selection: #cce0ff;
+  --max-width: 720px;
+  --font-serif: #{$font-serif};
+  --font-sans: #{$font-sans};
+  --font-mono: #{$font-mono};
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  @include dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 17px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-serif);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s;
+
+  &:hover {
+    color: var(--accent-hover);
+  }
+}
+
+// ---------- Navigation ----------
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+
+  .nav-brand {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--fg);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    margin-left: auto;
+    display: flex;
+    gap: 1.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+
+    a {
+      color: var(--fg-muted);
+      font-weight: 500;
+
+      &:hover { color: var(--accent); }
+    }
+  }
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 4px;
+  line-height: 1;
+}
+
+[data-theme="dark"] .theme-icon-light { display: inline; }
+[data-theme="dark"] .theme-icon-dark { display: none; }
+:root:not([data-theme]) .theme-icon-dark { display: none; }
+:root:not([data-theme]) .theme-icon-light { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-icon-dark { display: inline; }
+  :root:not([data-theme]) .theme-icon-light { display: none; }
+}
+
+.theme-icon-dark { display: none; }
+.theme-icon-light { display: inline; }
+
+// ---------- Home / Hero ----------
+
+.home-hero {
+  padding: 3rem 0 2rem;
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  .tagline {
+    font-family: var(--font-sans);
+    color: var(--fg-muted);
+    font-size: 1.05rem;
+  }
+}
+
+// ---------- Post List ----------
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.post-card {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
+
+  a { color: inherit; display: block; }
+  h2 { font-size: 1.3rem; margin-bottom: 0.35rem; }
+  h2:hover { color: var(--accent); }
+  .post-excerpt {
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.post-meta {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.post-tags {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.tag {
+  background: var(--tag-bg);
+  color: var(--fg-muted);
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+// ---------- Single Post ----------
+
+.post-header {
+  margin-bottom: 2.5rem;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.post-content {
+  h2, h3, h4 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  h2 { font-size: 1.45rem; letter-spacing: -0.01em; }
+  h3 { font-size: 1.2rem; }
+  h4 { font-size: 1.05rem; }
+
+  p {
+    margin-bottom: 1.25rem;
+  }
+
+  ul, ol {
+    margin: 0 0 1.25rem 1.5rem;
+
+    li { margin-bottom: 0.4rem; }
+  }
+
+  blockquote {
+    border-left: 3px solid var(--border);
+    margin: 1.5rem 0;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    color: var(--fg-muted);
+    font-style: italic;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 1.5rem 0;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+    font-family: var(--font-sans);
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-weight: 600;
+    }
+  }
+}
+
+// ---------- Inline Code ----------
+
+.post-content code, .archive-list code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+// ---------- Code Blocks ----------
+
+.giallo-l {
+  display: inline-block;
+  min-height: 1lh;
+  width: 100%;
+}
+
+.giallo-ln {
+  display: inline-block;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0.4em;
+  min-width: 3ch;
+  text-align: right;
+  opacity: 0.8;
+}
+
+pre {
+  background: var(--code-bg) !important;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+
+  code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+    border-radius: 0;
+  }
+}
+
+// ---------- KaTeX ----------
+
+.post-content .katex-display {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+// ---------- Post Navigation ----------
+
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  gap: 1rem;
+
+  .prev, .next { max-width: 48%; }
+  .next { margin-left: auto; text-align: right; }
+}
+
+// ---------- Archive ----------
+
+.archive-list {
+  list-style: none;
+  margin: 1rem 0;
+
+  li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    color: inherit;
+  }
+
+  .archive-title { font-weight: 500; }
+  time {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+// ---------- Footer ----------
+
+.footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  text-align: center;
+}
+
+// ---------- 404 ----------
+
+.error-page {
+  text-align: center;
+  padding: 5rem 0;
+
+  h1 {
+    font-size: 5rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: var(--fg-muted);
+  }
+}
+
+// ---------- Theme Toggle Script ----------
+
+.theme-toggle {
+  script { display: none; }
+}
+
+// ---------- Responsive ----------
+
+@media (max-width: $breakpoint) {
+  html { font-size: 16px; }
+
+  .home-hero h1 { font-size: 1.8rem; }
+  .post-header h1 { font-size: 1.6rem; }
+  .post-content h2 { font-size: 1.25rem; }
+
+  .post-meta {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}

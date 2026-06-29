@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ term.name }} &middot; {{ config.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ term.name }}</h1>
+<ul class="archive-list">
+  {% for post in term.pages %}
+  <li>
+    <a href="{{ post.permalink }}">
+      <span class="archive-title">{{ post.title }}</span>
+      <time datetime="{{ post.date }}">{{ post.date | date(format="%Y-%m-%d") }}</time>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

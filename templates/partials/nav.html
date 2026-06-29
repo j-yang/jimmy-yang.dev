@@ -1,0 +1,14 @@
+<header class="nav">
+  <a href="{{ config.base_url }}" class="nav-brand">{{ config.title }}</a>
+  <nav class="nav-links">
+    <a href="{{ get_url(path="@/posts/_index.md") }}">Posts</a>
+    <a href="{{ get_url(path="rss.xml") }}">RSS</a>
+    {% if config.extra.github %}
+    <a href="https://github.com/{{ config.extra.github }}" target="_blank" rel="noopener">GitHub</a>
+    {% endif %}
+  </nav>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <span class="theme-icon-dark">&#9790;</span>
+    <span class="theme-icon-light">&#9728;</span>
+  </button>
+</header>

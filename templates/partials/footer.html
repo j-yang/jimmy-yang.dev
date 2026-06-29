@@ -1,0 +1,8 @@
+<footer class="footer">
+  <p>&copy; {{ now() | date(format="%Y") }} {{ config.extra.author | default(value="") }} &middot;
+    <a href="{{ get_url(path="rss.xml") }}">RSS</a>
+    {% if config.extra.github %}
+    &middot; <a href="https://github.com/{{ config.extra.github }}" target="_blank" rel="noopener">GitHub</a>
+    {% endif %}
+  </p>
+</footer>

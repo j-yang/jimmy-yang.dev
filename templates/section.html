@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ section.title }}</h1>
+{% if section.content %}
+<div class="section-intro">{{ section.content | safe }}</div>
+{% endif %}
+
+<ul class="archive-list">
+  {% for post in section.pages %}
+  <li>
+    <a href="{{ post.permalink }}">
+      <span class="archive-title">{{ post.title }}</span>
+      <time datetime="{{ post.date }}">{{ post.date | date(format="%Y-%m-%d") }}</time>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
